@@ -1,0 +1,734 @@
+/* ============================================
+   WanderZa Trips Page — Dynamic Premium Redesign
+   ============================================ */
+
+/* --- Accent palette (assigned per card via nth-child) --- */
+:root {
+  --accent-coral:    #ff6b6b;
+  --accent-amber:    #f59e0b;
+  --accent-emerald:  #10b981;
+  --accent-sky:      #0ea5e9;
+  --accent-violet:   #8b5cf6;
+  --accent-rose:     #f43f5e;
+  --accent-teal:     #14b8a6;
+  --accent-indigo:   #6366f1;
+}
+
+/* --- Page Container --- */
+.trips-page {
+  min-height: 100vh;
+  background: #0a0e1a;
+  padding-bottom: 6rem;
+  overflow-x: hidden;
+}
+
+/* --- Hero Header --- */
+.trips-header {
+  position: relative;
+  text-align: center;
+  padding: 5rem 2rem 3.5rem;
+  overflow: hidden;
+}
+
+/* Gradient orb behind header — static */
+.trips-header::before {
+  content: '';
+  position: absolute;
+  top: -40%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(
+    circle,
+    rgba(139, 92, 246, 0.10) 0%,
+    rgba(14, 165, 233, 0.05) 40%,
+    transparent 70%
+  );
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0.8;
+}
+
+.trips-header-accent {
+  width: 50px;
+  height: 3px;
+  background: linear-gradient(90deg, #8b5cf6, #0ea5e9);
+  border-radius: 3px;
+  margin: 0 auto 1.5rem;
+}
+
+.trips-header-tag {
+  display: inline-block;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: #0ea5e9;
+  background: rgba(14, 165, 233, 0.08);
+  border: 1px solid rgba(14, 165, 233, 0.15);
+  padding: 0.35rem 1.2rem;
+  border-radius: 50px;
+  margin-bottom: 1.2rem;
+}
+
+.trips-header-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  font-weight: 700;
+  color: #f1f5f9;
+  letter-spacing: -0.5px;
+  margin-bottom: 0.8rem;
+  line-height: 1.15;
+}
+
+.trips-header-title-highlight {
+  background: linear-gradient(135deg, #8b5cf6, #0ea5e9);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.trips-header-subtitle {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(0.9rem, 1.5vw, 1.05rem);
+  font-weight: 400;
+  color: #64748b;
+  max-width: 520px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+/* --- Trip count stat --- */
+.trips-header-stats {
+  display: flex;
+  justify-content: center;
+  gap: 2.5rem;
+  margin-top: 2rem;
+}
+
+.trips-stat {
+  text-align: center;
+}
+
+.trips-stat-number {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #f1f5f9;
+  display: block;
+}
+
+.trips-stat-label {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+/* --- Trips Grid (2-column) --- */
+.trips-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2.2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 2.5rem;
+}
+
+/* --- Individual Trip Card --- */
+.trip-gallery-card {
+  --card-accent: #8b5cf6;
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  background: linear-gradient(165deg, rgba(20, 27, 46, 0.95), rgba(15, 20, 35, 0.98));
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+  cursor: pointer;
+}
+
+/* --- Accent color per card position --- */
+.trip-gallery-card:nth-child(8n + 1) { --card-accent: #ff6b6b; }
+.trip-gallery-card:nth-child(8n + 2) { --card-accent: #f59e0b; }
+.trip-gallery-card:nth-child(8n + 3) { --card-accent: #10b981; }
+.trip-gallery-card:nth-child(8n + 4) { --card-accent: #0ea5e9; }
+.trip-gallery-card:nth-child(8n + 5) { --card-accent: #8b5cf6; }
+.trip-gallery-card:nth-child(8n + 6) { --card-accent: #f43f5e; }
+.trip-gallery-card:nth-child(8n + 7) { --card-accent: #14b8a6; }
+.trip-gallery-card:nth-child(8n + 8) { --card-accent: #6366f1; }
+
+/* Subtle accent glow on the top edge */
+.trip-gallery-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--card-accent);
+  opacity: 0.5;
+  z-index: 2;
+  transition: opacity 0.4s ease;
+}
+
+.trip-gallery-card:hover {
+  transform: translateY(-10px);
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 30px 60px rgba(0, 0, 0, 0.4),
+    0 0 40px color-mix(in srgb, var(--card-accent) 10%, transparent);
+}
+
+.trip-gallery-card:hover::before {
+  opacity: 1;
+}
+
+/* --- Card Image --- */
+.trip-gallery-img-wrap {
+  position: relative;
+  height: 300px;
+  overflow: hidden;
+}
+
+.trip-gallery-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+  filter: brightness(0.92);
+}
+
+.trip-gallery-card:hover .trip-gallery-img {
+  transform: scale(1.06);
+  filter: brightness(1);
+}
+
+/* Image bottom gradient — uses card accent */
+.trip-gallery-img-fade {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 120px;
+  background: linear-gradient(
+    to top,
+    rgba(15, 20, 35, 1) 0%,
+    rgba(15, 20, 35, 0.6) 50%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+/* --- Price Badge --- */
+.trip-gallery-price {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: rgba(10, 14, 26, 0.82);
+  color: #fff;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.4rem 1rem;
+  border-radius: 12px;
+  letter-spacing: 0.3px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* --- Difficulty Badge --- */
+.trip-gallery-difficulty {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: rgba(10, 14, 26, 0.75);
+  color: var(--card-accent);
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 0.3rem 0.8rem;
+  border-radius: 8px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  border: 1px solid color-mix(in srgb, var(--card-accent) 20%, transparent);
+}
+
+/* --- Card Body --- */
+.trip-gallery-body {
+  padding: 1.4rem 1.6rem 1.6rem;
+}
+
+.trip-gallery-destination {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--card-accent);
+  text-transform: uppercase;
+  letter-spacing: 1.8px;
+  margin-bottom: 0.4rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.trip-gallery-destination::before {
+  content: '📍';
+  font-size: 0.7rem;
+}
+
+.trip-gallery-name {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #f1f5f9;
+  margin-bottom: 0.75rem;
+  line-height: 1.3;
+  letter-spacing: -0.2px;
+}
+
+/* --- Meta Row (rating + duration) --- */
+.trip-gallery-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.trip-gallery-rating {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.85rem;
+  color: #fbbf24;
+  font-weight: 600;
+}
+
+.trip-gallery-rating-score {
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+.trip-gallery-duration {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.8rem;
+  color: #64748b;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.trip-gallery-duration::before {
+  content: '🕐';
+  font-size: 0.75rem;
+}
+
+/* --- View Details Button --- */
+.trip-gallery-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--card-accent);
+  background: color-mix(in srgb, var(--card-accent) 8%, transparent);
+  border: 1.5px solid color-mix(in srgb, var(--card-accent) 25%, transparent);
+  border-radius: 12px;
+  padding: 0.55rem 1.5rem;
+  cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  letter-spacing: 0.3px;
+  width: 100%;
+  justify-content: center;
+}
+
+.trip-gallery-btn:hover {
+  background: color-mix(in srgb, var(--card-accent) 15%, transparent);
+  border-color: var(--card-accent);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px color-mix(in srgb, var(--card-accent) 20%, transparent);
+}
+
+.trip-gallery-btn-arrow {
+  transition: transform 0.35s ease;
+  font-size: 1rem;
+}
+
+.trip-gallery-card:hover .trip-gallery-btn-arrow {
+  transform: translateX(5px);
+}
+
+/* --- Scroll Fade-in Animation --- */
+.trip-fade-item {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.trip-fade-item.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Staggered delay for 2-column grid */
+.trip-fade-item:nth-child(2n + 1) { transition-delay: 0s; }
+.trip-fade-item:nth-child(2n + 2) { transition-delay: 0.12s; }
+
+/* --- Featured card (first card spans full width) --- */
+.trip-gallery-card.featured-card {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+}
+
+.featured-card .trip-gallery-img-wrap {
+  height: 100%;
+  min-height: 380px;
+  border-radius: 22px 0 0 22px;
+}
+
+.featured-card .trip-gallery-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2.5rem 2.5rem;
+}
+
+.featured-card .trip-gallery-name {
+  font-size: 1.6rem;
+}
+
+.featured-card .trip-gallery-destination {
+  font-size: 0.78rem;
+}
+
+.featured-card .trip-gallery-meta {
+  margin-bottom: 1.5rem;
+}
+
+.featured-card .trip-gallery-btn {
+  width: auto;
+  align-self: flex-start;
+}
+
+/* Featured badge */
+.trip-featured-badge {
+  display: none;
+}
+
+.featured-card .trip-featured-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #fbbf24;
+  background: rgba(251, 191, 36, 0.08);
+  border: 1px solid rgba(251, 191, 36, 0.15);
+  padding: 0.3rem 0.9rem;
+  border-radius: 50px;
+  margin-bottom: 1rem;
+  width: fit-content;
+}
+
+/* Overview text only shown in featured card */
+.trip-gallery-overview {
+  display: none;
+}
+
+.featured-card .trip-gallery-overview {
+  display: block;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 400;
+  color: #64748b;
+  line-height: 1.7;
+  margin-bottom: 1.2rem;
+}
+
+/* --- Responsive --- */
+
+/* --- Ultra-wide (1920px+) --- */
+@media (min-width: 1920px) {
+  .trips-gallery {
+    max-width: 1500px;
+    gap: 2.5rem;
+  }
+
+  .trips-header {
+    padding: 6rem 2rem 4rem;
+  }
+
+  .trips-header-title {
+    font-size: 3.5rem;
+  }
+
+  .trip-gallery-img-wrap {
+    height: 350px;
+  }
+
+  .featured-card .trip-gallery-img-wrap {
+    min-height: 420px;
+  }
+
+  .featured-card .trip-gallery-name {
+    font-size: 1.8rem;
+  }
+
+  .trip-gallery-body {
+    padding: 1.6rem 1.8rem 1.8rem;
+  }
+}
+
+/* --- Desktop (1440px–1919px) — 3-column grid --- */
+@media (min-width: 1440px) and (max-width: 1919px) {
+  .trips-gallery {
+    grid-template-columns: repeat(3, 1fr);
+    max-width: 1400px;
+    gap: 2rem;
+  }
+
+  .trips-header {
+    padding: 5.5rem 2rem 3.5rem;
+  }
+
+  .trip-gallery-img-wrap {
+    height: 280px;
+  }
+}
+
+/* --- Laptop (1280px–1439px) --- */
+@media (min-width: 1280px) and (max-width: 1439px) {
+  .trips-gallery {
+    max-width: 1200px;
+    gap: 2rem;
+  }
+}
+
+/* --- Tablet (1024px) --- */
+@media (max-width: 1024px) {
+  .trips-gallery {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.8rem;
+    padding: 0 1.5rem;
+  }
+
+  .trip-gallery-card.featured-card {
+    grid-template-columns: 1fr;
+  }
+
+  .featured-card .trip-gallery-img-wrap {
+    min-height: 280px;
+    border-radius: 22px 22px 0 0;
+  }
+
+  .trip-fade-item:nth-child(2n + 1) { transition-delay: 0s; }
+  .trip-fade-item:nth-child(2n + 2) { transition-delay: 0.12s; }
+}
+
+/* --- Tablet portrait (768px) --- */
+@media (max-width: 768px) {
+  .trips-header {
+    padding: 4rem 1.2rem 2.5rem;
+  }
+
+  .trips-header-title {
+    font-size: 2rem;
+  }
+
+  .trips-header-subtitle {
+    font-size: 0.92rem;
+  }
+
+  .trips-gallery {
+    gap: 1.5rem;
+    padding: 0 1.2rem;
+  }
+
+  .trip-gallery-img-wrap {
+    height: 260px;
+  }
+
+  .trip-gallery-name {
+    font-size: 1.15rem;
+  }
+
+  .trips-header-stats {
+    gap: 2rem;
+  }
+}
+
+/* --- Large mobile (640px) --- */
+@media (max-width: 640px) {
+  .trips-gallery {
+    grid-template-columns: 1fr;
+    max-width: 480px;
+    padding: 0 1rem;
+  }
+
+  .trips-header {
+    padding: 3.5rem 1rem 2.5rem;
+  }
+
+  .trips-header-title {
+    font-size: 1.8rem;
+  }
+
+  .trips-header-stats {
+    gap: 1.5rem;
+  }
+
+  .trips-stat-number {
+    font-size: 1.3rem;
+  }
+
+  .trip-gallery-img-wrap {
+    height: 240px;
+  }
+
+  .trip-gallery-card.featured-card {
+    grid-template-columns: 1fr;
+  }
+
+  .featured-card .trip-gallery-img-wrap {
+    min-height: 240px;
+    border-radius: 22px 22px 0 0;
+  }
+
+  .featured-card .trip-gallery-body {
+    padding: 1.4rem 1.6rem 1.6rem;
+  }
+
+  .featured-card .trip-gallery-name {
+    font-size: 1.25rem;
+  }
+
+  .trip-fade-item {
+    transition-delay: 0s !important;
+  }
+
+  .trip-gallery-body {
+    padding: 1.2rem 1.4rem 1.4rem;
+  }
+
+  .trip-gallery-btn {
+    padding: 0.5rem 1.2rem;
+    border-radius: 10px;
+    font-size: 0.82rem;
+  }
+}
+
+/* --- Medium mobile (480px) --- */
+@media (max-width: 480px) {
+  .trips-gallery {
+    max-width: 100%;
+    padding: 0 0.8rem;
+  }
+
+  .trips-header {
+    padding: 3rem 0.8rem 2rem;
+  }
+
+  .trips-header-title {
+    font-size: 1.6rem;
+  }
+
+  .trips-header-subtitle {
+    font-size: 0.88rem;
+  }
+
+  .trips-stat-number {
+    font-size: 1.2rem;
+  }
+
+  .trips-stat-label {
+    font-size: 0.65rem;
+  }
+
+  .trip-gallery-img-wrap {
+    height: 220px;
+  }
+
+  .trip-gallery-name {
+    font-size: 1.1rem;
+  }
+
+  .trip-gallery-destination {
+    font-size: 0.68rem;
+  }
+
+  .trip-gallery-price {
+    font-size: 0.8rem;
+    padding: 0.35rem 0.85rem;
+  }
+
+  .trip-gallery-difficulty {
+    font-size: 0.62rem;
+    padding: 0.25rem 0.65rem;
+  }
+}
+
+/* --- Small mobile (375px) --- */
+@media (max-width: 375px) {
+  .trips-header {
+    padding: 2.5rem 0.6rem 1.5rem;
+  }
+
+  .trips-header-title {
+    font-size: 1.4rem;
+  }
+
+  .trips-header-accent {
+    margin-bottom: 1rem;
+  }
+
+  .trips-header-stats {
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  .trip-gallery-img-wrap {
+    height: 200px;
+  }
+
+  .trip-gallery-body {
+    padding: 1rem 1.2rem 1.2rem;
+  }
+
+  .trip-gallery-name {
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .trip-gallery-meta {
+    margin-bottom: 0.8rem;
+    padding-bottom: 0.7rem;
+  }
+
+  .trip-gallery-rating,
+  .trip-gallery-duration {
+    font-size: 0.75rem;
+  }
+
+  .trip-gallery-btn {
+    font-size: 0.78rem;
+    padding: 0.45rem 1rem;
+  }
+
+  .trip-featured-badge {
+    font-size: 0.6rem;
+    padding: 0.25rem 0.7rem;
+  }
+}

@@ -1,0 +1,1061 @@
+/* ============================================================
+   BookTrip — Premium Booking Experience
+   ============================================================ */
+
+/* ---------- Page wrapper ---------- */
+.bt-page {
+  background: #080b14;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ============================================================
+   COMPACT HERO
+   ============================================================ */
+.bt-hero {
+  position: relative;
+  width: 100%;
+  height: 34vh;
+  min-height: 260px;
+  overflow: hidden;
+}
+
+.bt-hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.02);
+  transition: transform 8s ease-out;
+}
+
+.bt-hero:hover .bt-hero-img {
+  transform: scale(1.06);
+}
+
+.bt-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg,
+      rgba(8, 11, 20, 0.25) 0%,
+      rgba(8, 11, 20, 0.1) 30%,
+      rgba(8, 11, 20, 0.55) 65%,
+      rgba(8, 11, 20, 0.95) 90%,
+      #080b14 100%),
+    linear-gradient(135deg,
+      rgba(99, 102, 241, 0.06) 0%,
+      transparent 50%);
+  pointer-events: none;
+}
+
+/* Back button */
+.bt-back-btn {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 50px;
+  background: rgba(8, 11, 20, 0.65);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #e2e8f0;
+  font-family: 'Inter', 'Poppins', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.bt-back-btn:hover {
+  background: rgba(99, 102, 241, 0.25);
+  border-color: rgba(99, 102, 241, 0.4);
+  transform: translateX(-4px);
+  box-shadow: 0 4px 20px rgba(99, 102, 241, 0.2);
+}
+
+.bt-back-arrow {
+  font-size: 1.1rem;
+  transition: transform 0.3s ease;
+}
+
+.bt-back-btn:hover .bt-back-arrow {
+  transform: translateX(-3px);
+}
+
+/* Hero bottom content */
+.bt-hero-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 0 clamp(1.5rem, 5vw, 6rem) 2rem;
+  z-index: 5;
+}
+
+.bt-hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Inter', 'Poppins', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #a78bfa;
+  margin-bottom: 8px;
+}
+
+.bt-hero-tag-line {
+  display: inline-block;
+  width: 28px;
+  height: 2px;
+  background: linear-gradient(90deg, #6366f1, #a78bfa);
+  border-radius: 2px;
+}
+
+.bt-hero-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+  font-weight: 700;
+  color: #f1f5f9;
+  line-height: 1.2;
+  margin: 0 0 4px;
+}
+
+.bt-hero-dest {
+  font-family: 'Inter', 'Poppins', sans-serif;
+  font-size: 0.9rem;
+  color: #94a3b8;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* ============================================================
+   CONTENT GRID — Form + Order Summary
+   ============================================================ */
+.bt-content-wrap {
+  position: relative;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 2.5rem clamp(1.5rem, 4vw, 4rem) 5rem;
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+/* Ambient glows */
+.bt-content-wrap::before {
+  content: '';
+  position: absolute;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.2), transparent 70%);
+  filter: blur(50px);
+  top: -80px;
+  left: -120px;
+  pointer-events: none;
+  opacity: 0.35;
+  z-index: 0;
+}
+
+.bt-content-wrap::after {
+  content: '';
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.18), transparent 70%);
+  filter: blur(50px);
+  bottom: 80px;
+  right: -100px;
+  pointer-events: none;
+  opacity: 0.3;
+  z-index: 0;
+}
+
+/* ============================================================
+   LEFT — BOOKING FORM PANEL
+   ============================================================ */
+.bt-form-panel {
+  position: relative;
+  z-index: 1;
+  background: rgba(15, 23, 42, 0.75);
+  border: 1px solid rgba(99, 102, 241, 0.1);
+  border-radius: 22px;
+  padding: 2.2rem 2.5rem;
+  /* Scroll reveal */
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease, border-color 0.4s ease;
+}
+
+.bt-form-panel.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.bt-form-panel:hover {
+  border-color: rgba(99, 102, 241, 0.2);
+}
+
+/* Section header */
+.bt-form-header {
+  margin-bottom: 1.8rem;
+  padding-bottom: 1.2rem;
+  border-bottom: 1px solid rgba(99, 102, 241, 0.08);
+}
+
+.bt-form-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #a78bfa;
+  margin-bottom: 10px;
+}
+
+.bt-form-label-line {
+  display: inline-block;
+  width: 28px;
+  height: 2px;
+  background: linear-gradient(90deg, #6366f1, #a78bfa);
+  border-radius: 2px;
+}
+
+.bt-form-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #f1f5f9;
+  margin: 0 0 4px;
+}
+
+.bt-form-desc {
+  font-family: 'Inter', 'Poppins', sans-serif;
+  font-size: 0.85rem;
+  color: #64748b;
+  margin: 0;
+}
+
+/* ── Step indicators ── */
+.bt-steps {
+  display: flex;
+  gap: 0;
+  margin-bottom: 2rem;
+}
+
+.bt-step {
+  flex: 1;
+  text-align: center;
+  position: relative;
+  padding-bottom: 14px;
+}
+
+.bt-step::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: rgba(99, 102, 241, 0.1);
+  border-radius: 3px;
+}
+
+.bt-step--active::after {
+  background: linear-gradient(90deg, #6366f1, #a78bfa);
+}
+
+.bt-step--done::after {
+  background: #34d399;
+}
+
+.bt-step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(99, 102, 241, 0.1);
+  color: #64748b;
+  font-family: 'Inter', 'Poppins', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.bt-step--active .bt-step-number {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: #fff;
+  box-shadow: 0 2px 10px rgba(99, 102, 241, 0.3);
+}
+
+.bt-step--done .bt-step-number {
+  background: rgba(52, 211, 153, 0.15);
+  color: #34d399;
+}
+
+.bt-step-text {
+  font-family: 'Inter', 'Poppins', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #475569;
+  display: block;
+}
+
+.bt-step--active .bt-step-text {
+  color: #a78bfa;
+}
+
+.bt-step--done .bt-step-text {
+  color: #34d399;
+}
+
+/* ── Form fields ── */
+.bt-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.1rem;
+}
+
+.bt-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bt-field--full {
+  grid-column: 1 / -1;
+}
+
+.bt-field-label {
+  font-family: 'Inter', 'Poppins', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.bt-field-label-icon {
+  font-size: 0.85rem;
+}
+
+.bt-field-input,
+.bt-field-textarea {
+  width: 100%;
+  padding: 13px 16px;
+  border: 1.5px solid rgba(99, 102, 241, 0.12);
+  border-radius: 12px;
+  background: rgba(8, 11, 20, 0.5);
+  color: #e2e8f0;
+  font-family: 'Inter', 'Poppins', sans-serif;
+  font-size: 0.92rem;
+  outline: none;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.bt-field-input::placeholder,
+.bt-field-textarea::placeholder {
+  color: #475569;
+}
+
+.bt-field-input:focus,
+.bt-field-textarea:focus {
+  border-color: rgba(99, 102, 241, 0.45);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.08);
+}
+
+.bt-field-input:read-only {
+  background: rgba(99, 102, 241, 0.05);
+  color: #94a3b8;
+  cursor: default;
+}
+
+.bt-field-textarea {
+  min-height: 80px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+/* Persons counter */
+.bt-persons-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  border: 1.5px solid rgba(99, 102, 241, 0.12);
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgba(8, 11, 20, 0.5);
+}
+
+.bt-persons-btn {
+  width: 44px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: rgba(99, 102, 241, 0.08);
+  color: #a78bfa;
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.bt-persons-btn:hover {
+  background: rgba(99, 102, 241, 0.18);
+  color: #c4b5fd;
+}
+
+.bt-persons-btn:active {
+  background: rgba(99, 102, 241, 0.25);
+}
+
+.bt-persons-value {
+  flex: 1;
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #e2e8f0;
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 0;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.bt-persons-value::-webkit-outer-spin-button,
+.bt-persons-value::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* ── Submit button ── */
+.bt-submit-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 16px 20px;
+  margin-top: 0.5rem;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: #fff;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 20px rgba(99, 102, 241, 0.35);
+  position: relative;
+  overflow: hidden;
+}
+
+.bt-submit-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #818cf8, #a78bfa);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.bt-submit-btn:hover::before {
+  opacity: 1;
+}
+
+.bt-submit-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px rgba(99, 102, 241, 0.5);
+}
+
+.bt-submit-btn span {
+  position: relative;
+  z-index: 1;
+}
+
+/* ============================================================
+   RIGHT — ORDER SUMMARY SIDEBAR
+   ============================================================ */
+.bt-sidebar {
+  position: sticky;
+  top: calc(var(--navbar-h, 72px) + 24px);
+  z-index: 1;
+  /* Scroll reveal */
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease 0.15s, transform 0.7s ease 0.15s;
+}
+
+.bt-sidebar.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.bt-sidebar-card {
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(99, 102, 241, 0.12);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.25);
+  transition: border-color 0.4s ease;
+}
+
+.bt-sidebar-card:hover {
+  border-color: rgba(99, 102, 241, 0.25);
+}
+
+/* Sidebar trip image */
+.bt-sidebar-img-wrap {
+  position: relative;
+  height: 180px;
+  overflow: hidden;
+}
+
+.bt-sidebar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 6s ease;
+}
+
+.bt-sidebar-card:hover .bt-sidebar-img {
+  transform: scale(1.05);
+}
+
+.bt-sidebar-img-fade {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 60%;
+  background: linear-gradient(180deg, transparent, rgba(15, 23, 42, 0.9));
+  pointer-events: none;
+}
+
+/* Sidebar body */
+.bt-sidebar-body {
+  padding: 1.4rem 1.6rem 1.8rem;
+}
+
+.bt-sidebar-trip-name {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #f1f5f9;
+  margin: 0 0 4px;
+}
+
+.bt-sidebar-dest {
+  font-family: 'Inter', 'Poppins', sans-serif;
+  font-size: 0.82rem;
+  color: #a78bfa;
+  margin: 0 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Details list */
+.bt-sidebar-details {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px;
+}
+
+.bt-sidebar-detail {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  font-family: 'Inter', 'Poppins', sans-serif;
+  font-size: 0.84rem;
+}
+
+.bt-sidebar-detail:last-child {
+  border-bottom: none;
+}
+
+.bt-sidebar-detail-label {
+  color: #64748b;
+  font-weight: 500;
+}
+
+.bt-sidebar-detail-value {
+  color: #e2e8f0;
+  font-weight: 600;
+}
+
+/* Divider */
+.bt-sidebar-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(99, 102, 241, 0.2), transparent);
+  border: none;
+  margin: 4px 0 14px;
+}
+
+/* Price breakdown */
+.bt-price-breakdown {
+  margin-bottom: 14px;
+}
+
+.bt-price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  font-family: 'Inter', 'Poppins', sans-serif;
+  font-size: 0.85rem;
+}
+
+.bt-price-row-label {
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+.bt-price-row-value {
+  color: #cbd5e1;
+  font-weight: 600;
+}
+
+/* Grand total */
+.bt-grand-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px;
+  margin-top: 6px;
+  background: rgba(99, 102, 241, 0.08);
+  border: 1px solid rgba(99, 102, 241, 0.12);
+  border-radius: 14px;
+}
+
+.bt-grand-total-label {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.bt-grand-total-value {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #818cf8, #a78bfa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Secure note */
+.bt-sidebar-secure {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 10px 12px;
+  background: rgba(52, 211, 153, 0.06);
+  border: 1px solid rgba(52, 211, 153, 0.1);
+  border-radius: 10px;
+}
+
+.bt-sidebar-secure-icon {
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.bt-sidebar-secure-text {
+  font-family: 'Inter', 'Poppins', sans-serif;
+  font-size: 0.75rem;
+  color: #94a3b8;
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* ============================================================
+   NOT FOUND STATE
+   ============================================================ */
+.bt-notfound {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #080b14;
+}
+
+.bt-notfound-card {
+  text-align: center;
+  padding: 3rem;
+  max-width: 460px;
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(99, 102, 241, 0.1);
+  border-radius: 24px;
+}
+
+.bt-notfound-icon {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.bt-notfound-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #f1f5f9;
+  margin: 0 0 8px;
+}
+
+.bt-notfound-text {
+  font-family: 'Inter', 'Poppins', sans-serif;
+  font-size: 0.95rem;
+  color: #94a3b8;
+  margin: 0 0 24px;
+}
+
+.bt-notfound-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 28px;
+  border: none;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: #fff;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 16px rgba(99, 102, 241, 0.3);
+}
+
+.bt-notfound-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(99, 102, 241, 0.45);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+/* --- Ultra-wide (1920px+) --- */
+@media (min-width: 1920px) {
+  .bt-content-wrap {
+    max-width: 1400px;
+    grid-template-columns: 1fr 440px;
+    gap: 3.5rem;
+  }
+
+  .bt-form-panel {
+    padding: 2.8rem 3rem;
+  }
+
+  .bt-form-title {
+    font-size: 1.5rem;
+  }
+
+  .bt-hero {
+    height: 38vh;
+    min-height: 300px;
+  }
+
+  .bt-sidebar-card {
+    border-radius: 24px;
+  }
+}
+
+/* --- Desktop (1440px–1919px) --- */
+@media (min-width: 1440px) and (max-width: 1919px) {
+  .bt-content-wrap {
+    max-width: 1280px;
+    grid-template-columns: 1fr 420px;
+    gap: 3rem;
+  }
+
+  .bt-form-panel {
+    padding: 2.5rem 2.8rem;
+  }
+}
+
+/* --- Laptop (1280px–1439px) --- */
+@media (min-width: 1280px) and (max-width: 1439px) {
+  .bt-content-wrap {
+    max-width: 1180px;
+    grid-template-columns: 1fr 400px;
+  }
+}
+
+/* --- Tablet (1024px) --- */
+@media (max-width: 1024px) {
+  .bt-content-wrap {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .bt-sidebar {
+    position: static;
+    order: -1;
+  }
+
+  .bt-sidebar-card {
+    max-width: 600px;
+  }
+}
+
+/* --- Tablet portrait (768px) --- */
+@media (max-width: 768px) {
+  .bt-hero {
+    height: 28vh;
+    min-height: 220px;
+  }
+
+  .bt-hero-content {
+    padding: 0 1.2rem 1.5rem;
+  }
+
+  .bt-form-panel {
+    padding: 1.5rem 1.3rem;
+    border-radius: 18px;
+  }
+
+  .bt-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bt-content-wrap {
+    padding: 2rem 1rem 4rem;
+  }
+
+  .bt-back-btn {
+    top: 16px;
+    left: 16px;
+    padding: 8px 16px;
+    font-size: 0.82rem;
+  }
+
+  .bt-steps {
+    gap: 0;
+  }
+
+  .bt-step-text {
+    font-size: 0.65rem;
+  }
+
+  .bt-sidebar-card {
+    border-radius: 18px;
+    max-width: 100%;
+  }
+
+  .bt-hero-title {
+    font-size: 1.4rem;
+  }
+
+  .bt-form-title {
+    font-size: 1.2rem;
+  }
+}
+
+/* --- Large mobile (640px) --- */
+@media (max-width: 640px) {
+  .bt-hero {
+    height: 25vh;
+    min-height: 200px;
+  }
+
+  .bt-hero-content {
+    padding: 0 1rem 1.2rem;
+  }
+
+  .bt-hero-tag {
+    font-size: 0.7rem;
+    letter-spacing: 1.5px;
+  }
+
+  .bt-form-panel {
+    padding: 1.3rem 1.1rem;
+    border-radius: 16px;
+  }
+
+  .bt-form-header {
+    margin-bottom: 1.4rem;
+    padding-bottom: 1rem;
+  }
+
+  .bt-content-wrap {
+    padding: 1.5rem 0.8rem 3.5rem;
+  }
+
+  .bt-field-input,
+  .bt-field-textarea {
+    padding: 11px 14px;
+    font-size: 0.88rem;
+  }
+
+  .bt-submit-btn {
+    padding: 14px 18px;
+    font-size: 0.92rem;
+  }
+
+  .bt-sidebar-body {
+    padding: 1.2rem 1.3rem 1.5rem;
+  }
+
+  .bt-sidebar-img-wrap {
+    height: 160px;
+  }
+
+  .bt-grand-total-value {
+    font-size: 1.3rem;
+  }
+}
+
+/* --- Medium mobile (480px) --- */
+@media (max-width: 480px) {
+  .bt-hero {
+    height: 22vh;
+    min-height: 180px;
+  }
+
+  .bt-hero-title {
+    font-size: 1.2rem;
+  }
+
+  .bt-hero-dest {
+    font-size: 0.82rem;
+  }
+
+  .bt-form-label {
+    font-size: 0.72rem;
+    letter-spacing: 1.5px;
+  }
+
+  .bt-field-label {
+    font-size: 0.7rem;
+  }
+
+  .bt-step-number {
+    width: 24px;
+    height: 24px;
+    font-size: 0.68rem;
+  }
+
+  .bt-step-text {
+    font-size: 0.6rem;
+  }
+
+  .bt-persons-btn {
+    width: 38px;
+    height: 40px;
+    font-size: 1rem;
+  }
+
+  .bt-sidebar-detail {
+    font-size: 0.78rem;
+  }
+
+  .bt-sidebar-trip-name {
+    font-size: 0.95rem;
+  }
+
+  .bt-grand-total {
+    padding: 12px 14px;
+  }
+}
+
+/* --- Small mobile (375px) --- */
+@media (max-width: 375px) {
+  .bt-hero {
+    height: 20vh;
+    min-height: 160px;
+  }
+
+  .bt-hero-content {
+    padding: 0 0.8rem 1rem;
+  }
+
+  .bt-hero-title {
+    font-size: 1.05rem;
+  }
+
+  .bt-form-panel {
+    padding: 1.1rem 0.9rem;
+    border-radius: 14px;
+  }
+
+  .bt-form-title {
+    font-size: 1.05rem;
+  }
+
+  .bt-content-wrap {
+    padding: 1.2rem 0.6rem 3rem;
+  }
+
+  .bt-back-btn {
+    top: 12px;
+    left: 12px;
+    padding: 6px 12px;
+    font-size: 0.78rem;
+  }
+
+  .bt-field-input,
+  .bt-field-textarea {
+    padding: 10px 12px;
+    font-size: 0.85rem;
+    border-radius: 10px;
+  }
+
+  .bt-submit-btn {
+    padding: 12px 16px;
+    font-size: 0.88rem;
+    border-radius: 12px;
+  }
+
+  .bt-sidebar-card {
+    border-radius: 14px;
+  }
+
+  .bt-sidebar-img-wrap {
+    height: 140px;
+  }
+
+  .bt-notfound-card {
+    padding: 2rem 1.5rem;
+  }
+
+  .bt-notfound-title {
+    font-size: 1.3rem;
+  }
+}

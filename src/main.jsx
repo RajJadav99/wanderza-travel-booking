@@ -1,0 +1,18 @@
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import 'bootstrap/dist/css/bootstrap.min.css'
+import './index.css'
+import './components/context/Toast.css'
+import App from './App.jsx'
+import AuthContextProvider from './components/context/AuthContext'
+import ToastProvider from './components/context/ToastContext'
+
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <AuthContextProvider>
+      <ToastProvider>
+        <App />
+      </ToastProvider>
+    </AuthContextProvider>
+  </StrictMode>,
+)

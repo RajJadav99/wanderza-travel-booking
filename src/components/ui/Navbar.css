@@ -1,0 +1,528 @@
+/* ============================================
+   WanderZa Premium Navbar — Cinematic Design
+   ============================================ */
+
+/* --- CSS Variable for navbar height --- */
+:root {
+  --navbar-h: 78px;
+}
+
+/* ====== BASE NAVBAR ====== */
+.wanderza-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 0.85rem 0;
+  background: linear-gradient(
+    180deg,
+    rgba(5, 8, 18, 0.95) 0%,
+    rgba(7, 11, 24, 0.88) 100%
+  );
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  border-bottom: 1px solid rgba(99, 102, 241, 0.08);
+  transition: padding 0.4s ease, background 0.4s ease, box-shadow 0.4s ease;
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+/* Subtle top-edge highlight — premium glass feel */
+.wanderza-navbar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 5%;
+  right: 5%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(129, 140, 248, 0.12),
+    rgba(167, 139, 250, 0.18),
+    rgba(129, 140, 248, 0.12),
+    transparent
+  );
+  opacity: 0.7;
+  transition: opacity 0.5s ease;
+}
+
+/* Bottom glow line */
+.wanderza-navbar::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(99, 102, 241, 0.18),
+    rgba(129, 140, 248, 0.3),
+    rgba(99, 102, 241, 0.18),
+    transparent
+  );
+  opacity: 0.6;
+  transition: opacity 0.5s ease;
+}
+
+/* Scrolled State */
+.wanderza-navbar.scrolled {
+  padding: 0.6rem 0;
+  background: linear-gradient(
+    180deg,
+    rgba(3, 5, 14, 0.97) 0%,
+    rgba(5, 8, 18, 0.95) 100%
+  );
+  box-shadow:
+    0 4px 36px rgba(0, 0, 0, 0.45),
+    0 1px 0 rgba(99, 102, 241, 0.1);
+}
+
+.wanderza-navbar.scrolled::before {
+  opacity: 1;
+}
+
+.wanderza-navbar.scrolled::after {
+  opacity: 1;
+}
+
+@keyframes navReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- Spacer --- */
+.navbar-spacer {
+  height: var(--navbar-h);
+}
+
+/* ====== BRAND ====== */
+.wanderza-brand {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  text-decoration: none !important;
+  transition: all 0.35s ease !important;
+}
+
+.wanderza-brand:hover {
+  transform: scale(1.03) !important;
+}
+
+.brand-icon {
+  font-size: 1.15rem;
+  background: linear-gradient(135deg, #818cf8, #a78bfa, #c084fc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 6px rgba(167, 139, 250, 0.5));
+  animation: iconPulse 3s ease-in-out infinite;
+  will-change: filter;
+}
+
+@keyframes iconPulse {
+  0%, 100% { filter: drop-shadow(0 0 6px rgba(167, 139, 250, 0.4)); }
+  50%      { filter: drop-shadow(0 0 10px rgba(167, 139, 250, 0.7)); }
+}
+
+.brand-text {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.6rem;
+  line-height: 1;
+  letter-spacing: 0.3px;
+  position: relative;
+}
+
+/* "Wander" — lighter weight, cool indigo tone */
+.brand-word-primary {
+  font-weight: 400;
+  background: linear-gradient(135deg, #c7d2fe 0%, #a5b4fc 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: 0.5px;
+}
+
+/* Middle dot accent — glowing separator */
+.brand-dot {
+  font-weight: 700;
+  font-size: 1.3rem;
+  margin: 0 1px;
+  background: linear-gradient(135deg, #a78bfa, #c084fc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 4px rgba(167, 139, 250, 0.6));
+}
+
+/* "Za" — bold, vibrant accent */
+.brand-word-accent {
+  font-weight: 800;
+  background: linear-gradient(135deg, #818cf8 0%, #7c3aed 40%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  background-size: 200% 200%;
+  animation: accentShimmer 4s ease-in-out infinite;
+  will-change: background-position;
+}
+
+@keyframes accentShimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50%      { background-position: 100% 50%; }
+}
+
+/* ====== NAV LINKS ====== */
+.wanderza-nav-link {
+  position: relative;
+  font-family: 'Poppins', sans-serif !important;
+  font-size: 0.95rem !important;
+  font-weight: 500 !important;
+  color: rgba(226, 232, 240, 0.95) !important;
+  letter-spacing: 0.5px !important;
+  padding: 0.55rem 1.25rem !important;
+  margin: 0 0.15rem;
+  transition: all 0.35s ease !important;
+  text-decoration: none !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+/* Animated underline */
+.wanderza-nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  transform: translateX(-50%) scaleX(0);
+  width: 60%;
+  height: 2px;
+  background: linear-gradient(90deg, #6366f1, #a78bfa);
+  border-radius: 2px;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-origin: center;
+}
+
+/* Glow behind underline */
+.wanderza-nav-link::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%) scaleX(0);
+  width: 60%;
+  height: 6px;
+  background: linear-gradient(90deg, #6366f1, #a78bfa);
+  border-radius: 2px;
+  filter: blur(6px);
+  opacity: 0;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-origin: center;
+}
+
+.wanderza-nav-link:hover {
+  color: #fff !important;
+  text-shadow: 0 0 12px rgba(129, 140, 248, 0.25);
+}
+
+.wanderza-nav-link:hover::after {
+  transform: translateX(-50%) scaleX(1);
+}
+
+.wanderza-nav-link:hover::before {
+  transform: translateX(-50%) scaleX(1);
+  opacity: 0.4;
+}
+
+/* Active link */
+.wanderza-nav-link.active {
+  color: #c4b5fd !important;
+  text-shadow: 0 0 16px rgba(196, 181, 253, 0.2);
+}
+
+.wanderza-nav-link.active::after {
+  transform: translateX(-50%) scaleX(1);
+}
+
+.wanderza-nav-link.active::before {
+  transform: translateX(-50%) scaleX(1);
+  opacity: 0.3;
+}
+
+/* ====== AUTH DIVIDER ====== */
+.nav-auth-divider {
+  width: 1px;
+  height: 22px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(99, 102, 241, 0.3),
+    transparent
+  );
+  margin: 0 0.8rem;
+  align-self: center;
+}
+
+/* ====== AUTH BUTTONS — PREMIUM ====== */
+.wanderza-auth-btn {
+  position: relative;
+  display: inline-flex !important;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Poppins', sans-serif !important;
+  font-size: 0.88rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.5px !important;
+  padding: 0.55rem 1.7rem !important;
+  border-radius: 50px !important;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  text-decoration: none !important;
+  overflow: hidden;
+}
+
+/* --- Login Button (Outlined with animated gradient border) --- */
+.wanderza-login-btn {
+  color: #c4b5fd !important;
+  background: rgba(99, 102, 241, 0.08) !important;
+  border: 1.5px solid rgba(99, 102, 241, 0.4) !important;
+  margin-left: 0.5rem;
+}
+
+/* Glow element behind button */
+.auth-btn-glow {
+  position: absolute;
+  inset: -1px;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #6366f1, #a78bfa, #818cf8, #6366f1);
+  z-index: -1;
+  opacity: 0;
+  filter: blur(8px);
+  transition: opacity 0.4s ease;
+}
+
+.wanderza-login-btn:hover {
+  color: #fff !important;
+  background: rgba(99, 102, 241, 0.14) !important;
+  border-color: rgba(129, 140, 248, 0.65) !important;
+  transform: translateY(-2px);
+  box-shadow:
+    0 6px 24px rgba(99, 102, 241, 0.25),
+    0 0 0 1px rgba(99, 102, 241, 0.1) !important;
+}
+
+.wanderza-login-btn:hover .auth-btn-glow {
+  opacity: 0.35;
+}
+
+/* --- Logout Button (Filled gradient with shimmer) --- */
+.wanderza-logout-btn {
+  color: #fff !important;
+  background: linear-gradient(135deg, #6366f1 0%, #7c3aed 100%) !important;
+  border: none !important;
+  margin-left: 0.5rem;
+  box-shadow: 0 2px 12px rgba(99, 102, 241, 0.3) !important;
+}
+
+.auth-btn-icon {
+  display: inline-block;
+  font-size: 0.92rem;
+  transition: transform 0.3s ease;
+}
+
+.wanderza-logout-btn:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow:
+    0 8px 28px rgba(99, 102, 241, 0.4),
+    0 0 0 1px rgba(129, 140, 248, 0.2) !important;
+}
+
+.wanderza-logout-btn:hover .auth-btn-icon {
+  transform: translateX(3px);
+}
+
+.wanderza-logout-btn:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow: 0 2px 10px rgba(99, 102, 241, 0.3) !important;
+}
+
+/* ====== HAMBURGER TOGGLE (Mobile) ====== */
+.wanderza-toggler {
+  border: 1.5px solid rgba(99, 102, 241, 0.35) !important;
+  padding: 0.4rem 0.6rem !important;
+  transition: all 0.3s ease !important;
+  background: rgba(99, 102, 241, 0.06) !important;
+  border-radius: 10px !important;
+}
+
+.wanderza-toggler:focus {
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2) !important;
+}
+
+.wanderza-toggler .navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(163, 139, 250, 0.9)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+}
+
+/* ====== MOBILE RESPONSIVE ====== */
+@media (max-width: 991.98px) {
+  .wanderza-navbar .navbar-collapse {
+    background: rgba(5, 8, 18, 0.97);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-radius: 16px;
+    margin-top: 0.85rem;
+    padding: 1.3rem 0.9rem;
+    border: 1px solid rgba(99, 102, 241, 0.1);
+    box-shadow: 0 14px 52px rgba(0, 0, 0, 0.45);
+    animation: mobileMenuOpen 0.3s ease forwards;
+  }
+
+  @keyframes mobileMenuOpen {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .wanderza-nav-link {
+    padding: 0.8rem 1.2rem !important;
+    margin: 0.1rem 0;
+    border-radius: 10px;
+    font-size: 0.95rem !important;
+  }
+
+  .wanderza-nav-link:hover {
+    background: rgba(99, 102, 241, 0.07);
+  }
+
+  .wanderza-nav-link::after,
+  .wanderza-nav-link::before {
+    display: none;
+  }
+
+  .wanderza-nav-link.active {
+    background: rgba(99, 102, 241, 0.1);
+  }
+
+  .nav-auth-divider {
+    width: calc(100% - 2rem);
+    height: 1px;
+    margin: 0.6rem 1rem;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(99, 102, 241, 0.18),
+      transparent
+    );
+  }
+
+  .wanderza-auth-btn {
+    margin: 0.4rem 0.8rem !important;
+    text-align: center;
+    justify-content: center;
+    display: flex !important;
+    width: calc(100% - 1.6rem);
+    padding: 0.7rem 1.7rem !important;
+  }
+}
+
+/* Small mobiles — tighter spacing */
+@media (max-width: 480px) {
+  .wanderza-navbar {
+    padding: 0.6rem 0;
+  }
+
+  .brand-text {
+    font-size: 1.35rem;
+  }
+
+  .brand-icon {
+    font-size: 1rem;
+  }
+
+  .wanderza-navbar .navbar-collapse {
+    margin-top: 0.6rem;
+    padding: 1rem 0.6rem;
+    border-radius: 14px;
+  }
+
+  .wanderza-nav-link {
+    padding: 0.7rem 1rem !important;
+    font-size: 0.9rem !important;
+  }
+
+  .wanderza-auth-btn {
+    padding: 0.6rem 1.4rem !important;
+    font-size: 0.82rem !important;
+    margin: 0.3rem 0.5rem !important;
+    width: calc(100% - 1rem);
+  }
+}
+
+/* Extra small mobiles */
+@media (max-width: 375px) {
+  .brand-text {
+    font-size: 1.2rem;
+  }
+
+  .wanderza-toggler {
+    padding: 0.35rem 0.5rem !important;
+  }
+
+  .wanderza-navbar .navbar-collapse {
+    padding: 0.8rem 0.5rem;
+  }
+
+  .wanderza-auth-btn {
+    padding: 0.55rem 1rem !important;
+    font-size: 0.8rem !important;
+  }
+}
+
+/* Large desktop — more spacious nav */
+@media (min-width: 1440px) {
+  .wanderza-navbar {
+    padding: 1rem 0;
+  }
+
+  .brand-text {
+    font-size: 1.75rem;
+  }
+
+  .wanderza-nav-link {
+    font-size: 1rem !important;
+    padding: 0.6rem 1.5rem !important;
+  }
+
+  .wanderza-auth-btn {
+    font-size: 0.92rem !important;
+    padding: 0.6rem 2rem !important;
+  }
+}
+
+/* Ultra-wide displays */
+@media (min-width: 1920px) {
+  .brand-text {
+    font-size: 1.85rem;
+  }
+
+  .wanderza-nav-link {
+    font-size: 1.05rem !important;
+    padding: 0.65rem 1.7rem !important;
+  }
+}
